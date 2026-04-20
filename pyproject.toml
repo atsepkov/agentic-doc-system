@@ -1,0 +1,44 @@
+[project]
+name = "rag-system"
+version = "0.1.0"
+description = "Agentic document Q&A system"
+requires-python = ">=3.11,<3.14"
+
+dependencies = [
+    # Vector store — local, no server needed
+    "chromadb>=0.5.0",
+
+    # Local embeddings — downloads model on first run (~90MB)
+    "sentence-transformers>=3.0.0",
+
+    # LLM client — OpenAI-compatible, works with DeepSeek/Gemini/Groq
+    "openai>=1.30.0",
+
+    # Env file loading
+    "python-dotenv>=1.0.0",
+
+    # LangChain — ingestion only (loaders + text splitter)
+    "langchain>=0.2.0",
+    "langchain-community>=0.2.0",
+    "langchain-text-splitters>=0.2.0",
+
+    # File parsers
+    "pypdf>=4.0.0",
+    "docx2txt>=0.8",
+
+    # UI
+    "streamlit>=1.35.0",
+]
+
+[dependency-groups]
+dev = [
+    # Nice to have during development — not needed to run the app
+    "ipython>=8.0.0",
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]

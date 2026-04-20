@@ -1,0 +1,26 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+
+# Build / packaging
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Testing
+.pytest_cache/
+
+# ChromaDB — generated vector store, not source
+.chroma_db/
+
+# macOS
+.DS_Store
+
+# Docs — sample documents (large files, not source code)
+docs/
