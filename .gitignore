@@ -22,5 +22,3 @@ build/
 # macOS
 .DS_Store
 
-# Docs — sample documents (large files, not source code)
-docs/

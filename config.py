@@ -43,7 +43,7 @@ class Config:
     top_k: int = int(os.getenv("TOP_K", "5"))
 
     # Agent loop guard
-    max_iterations: int = int(os.getenv("MAX_ITERATIONS", "8"))
+    max_iterations: int = int(os.getenv("MAX_ITERATIONS", "12"))
 
 
 cfg = Config()

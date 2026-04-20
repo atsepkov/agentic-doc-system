@@ -132,7 +132,7 @@ def run_agent(
         # fully serializable (raw SDK objects can't be JSON-dumped or persisted).
         history.append({
             "role": "assistant",
-            "content": message.content,
+            "content": message.content or None,
             "tool_calls": [
                 {
                     "id": tc.id,

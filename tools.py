@@ -179,13 +179,15 @@ def query_csv(
     Structured aggregation over a CSV file on disk.
 
     Modes (combinable):
-      - row_number               → return a single row by 1-based position
+      - row_number               → return a single row by 1-based position (exclusive — other params ignored)
       - No args beyond filename  → return column names and row count
       - filter_column + filter_value → count + sample rows matching the filter
       - group_by                 → count rows per unique value of that column
       - filter + group_by        → filter first, then group the matching rows
     """
     docs_path = Path(cfg.docs_dir) / filename
+    if not docs_path.resolve().is_relative_to(Path(cfg.docs_dir).resolve()):
+        return f"Invalid filename '{filename}'."
     if not docs_path.exists():
         matches = list(Path(cfg.docs_dir).glob(f"*{filename}*"))
         if len(matches) == 1:
@@ -370,7 +372,7 @@ TOOL_DEFINITIONS = [
                     },
                     "row_number": {
                         "type": "integer",
-                        "description": "1-based row index. Returns that single row.",
+                        "description": "1-based row index. Returns that single row. Exclusive — all other params are ignored when set.",
                     },
                 },
                 "required": ["filename"],

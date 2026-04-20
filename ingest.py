@@ -104,7 +104,7 @@ def _chunk_documents(docs: list, source_path: Path) -> list[dict]:
                 "chunk_id": f"{source_path.name}::chunk{chunk_counter}::{content_hash}",
                 "filename": source_path.name,
                 "chunk_index": chunk_counter,
-                "page": int(page),
+                "page": int(page) if str(page).strip().isdigit() else 0,
             })
             chunk_counter += 1
     return chunks

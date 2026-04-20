@@ -50,6 +50,7 @@ with st.sidebar:
         "Give me a brief summary of each document.",
         "What does the research say about food deprivation and cognitive performance?",
         "How does Paul Graham describe the relationship between hacking and painting?",
+        "Based on what's in the knowledge base, how does inflation affect the case for real estate investing?",
     ]
     for q in samples:
         if st.button(q, key=q, use_container_width=True):
@@ -82,6 +83,7 @@ if user_input:
                 answer, updated_history = run_agent(
                     user_input,
                     st.session_state.history,
+                    verbose=True,
                 )
             except Exception as e:
                 st.error(f"Agent error: {e}")
